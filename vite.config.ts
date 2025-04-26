@@ -1,7 +1,7 @@
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -11,9 +11,9 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    mode === 'development' &&
-    componentTagger(),
-  ].filter(Boolean),
+    // We're removing the componentTagger since it might be causing issues
+    // and it's only used in development mode
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
